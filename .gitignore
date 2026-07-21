@@ -1,0 +1,21 @@
+# Model weights & dataset caches (too large for GitHub / regenerable)
+*.pt
+dataset_cache/
+embeddings_cache/
+siamese_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Tooling / editor
+.qodo/
+.idea/
+.claude/
