@@ -1,11 +1,12 @@
 <img src="docs/banner.png" width="100%" alt="TwinFusion. Finds code that does the same job, even when it is written differently.">
 
-Two pieces of code can do the same job and share almost no text:
+Two pieces of code can do the same job and share almost no text. Both of these
+give 5 for 2 and 3:
 
 ```java
 int add(int a, int b) { return a + b; }
 
-int sum(int[] v) { int t = 0; for (int x : v) t += x; return t; }   // add(2, 3) and sum({2, 3}) agree
+int sum(int[] v) { int t = 0; for (int x : v) t += x; return t; }
 ```
 
 TwinFusion reads two Java functions and gives a score from 0 to 1 for how likely
