@@ -79,10 +79,9 @@ class CodeSimilarityDataset(TorchDataset):
 
             # Download dataset with multiple processes
             dataset = load_dataset(
-                dataset_name,
+                f"google/{dataset_name}",
                 split=dataset_split,
-                num_proc=8,  # Use more processes for faster download
-                trust_remote_code=True
+                num_proc=8  # Use more processes for faster download
             )
 
             elapsed = time.time() - start_time
@@ -491,8 +490,8 @@ class CodeSimilarityModel(nn.Module):
 
 class TwinFusionSimilarity(nn.Module):
     """
-    SOTA code-clone / similarity model with three stages:
-      1. shared transformer encoder (GraphCodeBERT++) -> token embeddings
+    Code-clone similarity model with three stages:
+      1. shared transformer encoder (GraphCodeBERT) -> token embeddings
       2. ColBERT late-interaction to build pair-wise term scores
       3. bidirectional cross-attention fusion & MLP classifier
     """
@@ -622,7 +621,7 @@ def train_model(model, train_loader, val_loader, device, num_epochs=50):
 
     # Learning rate scheduler
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, mode='max', factor=0.5, patience=3, verbose=True
+        optimizer, mode='max', factor=0.5, patience=3
     )
 
     # Initialize lists to track metrics
@@ -1417,7 +1416,7 @@ def train_twin_fusion_model(model, tokenizer, train_loader, val_loader, device, 
     # AdamW optimizer with weight decay and learning rate scheduler
     optimizer = optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, mode='max', factor=0.5, patience=3, verbose=True
+        optimizer, mode='max', factor=0.5, patience=3
     )
 
     # Metrics tracking
@@ -2201,17 +2200,9 @@ if __name__ == "__main__":
     import os
     import platform
 
-    os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
-    os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
     os.environ['CUDA_VISIBLE_DEVICES'] = '0'  # Explicitly set which GPU to use
 
-    # Suppress TensorFlow logging
-    import tensorflow as tf
-
-    tf.get_logger().setLevel('ERROR')
-    import logging
-
-    logging.getLogger('tensorflow').setLevel(logging.ERROR)  # Optimize PyTorch settings for RTX GPU with limited memory
+    # Optimize PyTorch settings for RTX GPU with limited memory
     import torch
 
     if platform.system() == 'Windows':

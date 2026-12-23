@@ -122,7 +122,7 @@ class SiameseFunctionDataset(Dataset):
 
         # Load dataset
         print(f"Loading {dataset_split} dataset...")
-        dataset = load_dataset("code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
+        dataset = load_dataset("google/code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
         if max_samples:
             dataset = dataset.select(range(min(max_samples, len(dataset))))
 
@@ -484,7 +484,7 @@ class CodeSimilarityDataset(Dataset):
             dataset_split: 'train', 'validation', or 'test'
             max_samples: Maximum number of samples to use (None for all)
         """
-        dataset = load_dataset("code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
+        dataset = load_dataset("google/code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
         if max_samples:
             dataset = dataset.select(range(min(max_samples, len(dataset))))
 

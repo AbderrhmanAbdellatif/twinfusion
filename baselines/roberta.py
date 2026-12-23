@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader, Subset
-from transformers import AutoTokenizer, RobertaForSequenceClassification, AdamW
+from transformers import AutoTokenizer, RobertaForSequenceClassification
 from sklearn.model_selection import train_test_split
 from datasets import load_dataset
 import re
@@ -23,7 +23,7 @@ class CodeSimilarityDataset(Dataset):
             max_samples: Maximum number of samples to use (None for all)
         """
         # Load the dataset split from Hugging Face datasets
-        dataset = load_dataset("code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
+        dataset = load_dataset("google/code_x_glue_cc_clone_detection_big_clone_bench")[dataset_split]
 
         # If max_samples is specified, select a subset
         if max_samples:
@@ -205,7 +205,7 @@ def train_model(model, train_loader, val_loader, device, num_epochs=50):
     # for numerical stability.
     criterion = nn.BCEWithLogitsLoss()
     # Use AdamW, which is commonly used with Transformer models
-    optimizer = AdamW(model.parameters(), lr=5e-5)
+    optimizer = optim.AdamW(model.parameters(), lr=5e-5, eps=1e-6, weight_decay=0.0)
 
     # Initialize lists to track metrics
     train_losses = []
