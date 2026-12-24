@@ -505,9 +505,7 @@ class TwinFusionSimilarity(nn.Module):
         super().__init__()
 
         # ---------- backbone -------------------------------------------------
-        cfg = AutoConfig.from_pretrained(
-            encoder_name, output_hidden_states=False, trust_remote_code=True
-        )
+        cfg = AutoConfig.from_pretrained(encoder_name, output_hidden_states=False)
         self.backbone = AutoModel.from_pretrained(encoder_name, config=cfg)
         # Enable gradient checkpointing for memory efficiency (when training)
         try:
