@@ -69,6 +69,9 @@ On the first 1,000 test pairs of
 - **It is a small sample:** 1,000 of 415,416 test pairs, after training on the first
   5,000 of 901,028 pairs. The benchmark's published results use all of them, so
   the two cannot be compared.
+- **The tested weights are those of the last epoch.** The code was meant to keep the
+  best epoch, but keeps only a reference to weights that training goes on changing.
+  In the validation curve above the two are close.
 - **One run is recorded.** There are no repeated runs yet to show how much the
   result moves.
 - **The baselines have no recorded results**, so nothing here says that TwinFusion
